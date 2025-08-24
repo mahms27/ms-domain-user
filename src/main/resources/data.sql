@@ -1,4 +1,4 @@
-INSERT INTO users (id, name, email, password_hash, created, modified, last_login, token, active) VALUES
+INSERT INTO users (id, name, email, created, modified, last_login, token, active) VALUES
   ('11111111-1111-1111-1111-111111111111',
    'Juan Rodriguez',
    'juan@rodriguez.org',
