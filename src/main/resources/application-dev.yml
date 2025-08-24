@@ -1,0 +1,44 @@
+management:
+  health:
+    probes:
+      enabled: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /ms-domain-user
+
+spring:
+  application:
+    name: ms-domain-user
+  datasource:
+    url: jdbc:h2:mem:msdomainuserdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: username
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: none #update
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+
+validation:
+  email-regex: '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+  password-regex: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$'
+
+security:
+  jwt:
+    secret: "xY9$wQ8@zL3!nF7#rT2&pG6*eJ1^hK4%mA0+qS5_bV8!tY7$"
+    ttlSeconds: 3600
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+logging:
+  level:
+    web: INFO
+    com.nisum.msdomainuser: INFO
+    org.hibernate.type.descriptor.BasicBinder: DEBUG

@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  usuario-api:
+    build: .
+    container_name: usuario-api
+    ports:
+      - "8080:8080"
+    environment:
+      SECURITY_JWT_SECRET_BASE64: "C2h3Hf6p2Z6ZyQ2pFf8m/jE97gOpD2p1M+z5fL2sP24kPZkR8JXK6Pq1zQ3vTs2gPvRm6yZyQ6J9fX4n2rQxQ=="
+      SECURITY_JWT_EXPIRATION: "86400000"
